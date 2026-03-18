@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/IOTENERGIA/automatizacionprueba#readme",
   "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^24.0.1",
     "cypress": "^15.12.0"
   }
 }

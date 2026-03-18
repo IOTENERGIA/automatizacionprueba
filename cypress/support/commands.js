@@ -23,3 +23,29 @@
 //
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
+
+Cypress.Commands.add('addProductToCart', (productName) => {
+    cy.contains('.card-title a', productName).click();
+    cy.contains('.name', productName).should('be.visible');
+
+    cy.contains('a', 'Add to cart').click();
+
+    cy.once('window:alert', (text) =>{
+        expect(text).to.include('Product added');
+    });
+
+    cy.contains('a', 'Home').click();
+});
+
+Cypress.Commands.add('fillPurchaseForm', (data) => {
+    /*cy.get('#name')
+      .should('be.visible')
+      .clear()
+      .type(data.name, { delay: 50 });*/
+    cy.get('#name').clear().type(data.name);
+    cy.get('#country').clear().type(data.country);
+    cy.get('#city').clear().type(data.city);
+    cy.get('#card').clear().type(data.card);
+    cy.get('#month').clear().type(data.month);
+    cy.get('#year').clear().type(data.year);
+});

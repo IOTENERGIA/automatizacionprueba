@@ -1,0 +1,11 @@
+CONCLUSIONES DEL EJERCICIO
+
+Se logró automatizar el flujo completo de compra utilizando el framework Cypress.
+
+Se implementaron buenas prácticas como:
+- Uso de commands personalizados
+- Uso de fixtures para manejo de datos
+- Selectores más robustos
+
+Se evidenció que la aplicación presenta comportamientos asincrónicos en los alert, los cuales fueron manejados adecuadamente.
+El flujo automatizado valida correctamente el proceso de compra de inicio a fin.
