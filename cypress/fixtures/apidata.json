@@ -1,0 +1,14 @@
+{
+    "NewLogin": {
+        "username": "f4m1l144",
+        "password": "prueba123"
+      },
+    "FailPass": {
+        "username": "f4m1l144",
+        "password": "prueba123asda"
+    },
+    "FailUser": {
+        "username": "f4m1l14412345",
+        "password": "prueba123"
+    }
+}
