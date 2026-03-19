@@ -6,6 +6,7 @@ const {
 const {
   createEsbuildPlugin,
 } = require("@badeball/cypress-cucumber-preprocessor/esbuild");
+const mochawesome = require("cypress-mochawesome-reporter/plugin"); 
 
 async function setupNodeEvents(on, config) {
   await addCucumberPreprocessorPlugin(on, config);
@@ -16,11 +17,19 @@ async function setupNodeEvents(on, config) {
       plugins: [createEsbuildPlugin(config)],
     })
   );
-
+  mochawesome(on);
   return config;
 }
 
 module.exports = defineConfig({
+  reporter: "cypress-mochawesome-reporter",
+  reporterOptions: {
+    charts: true,
+    reportPageTitle: "Reporte Automatizacion Cypress",
+    embeddedScreenshots: true,
+    inlineAssets: true,
+    saveAllAttempts: false,
+  },
   e2e: {
     specPattern: [
       "cypress/e2e/web/**/*.cy.js",

@@ -1,11 +1,26 @@
 CONCLUSIONES DEL EJERCICIO
 
-Se logró automatizar el flujo completo de compra utilizando el framework Cypress.
+Se logró automatizar correctamente los flujos principales de la aplicación Demoblaze, cubriendo tanto pruebas web como pruebas de API.
+
+En la capa web se validó el flujo completo de compra, desde la selección de productos hasta la confirmación final, garantizando el correcto funcionamiento del proceso de inicio a fin.
+
+En la capa de API se automatizaron los siguientes escenarios:
+- Registro de usuario
+- Validación de usuario existente
+- Login de usuario
 
 Se implementaron buenas prácticas como:
-- Uso de commands personalizados
-- Uso de fixtures para manejo de datos
-- Selectores más robustos
+- Uso de commands personalizados para reutilización de código
+- Uso de fixtures para la gestión de datos de entrada
+- Uso de selectores más robustos y mantenibles
+- Separación de responsabilidades entre lógica web y lógica API
 
-Se evidenció que la aplicación presenta comportamientos asincrónicos en los alert, los cuales fueron manejados adecuadamente.
-El flujo automatizado valida correctamente el proceso de compra de inicio a fin.
+Para evitar conflictos en la creación de usuarios, se implementó generación dinámica de datos, permitiendo pruebas más estables y repetibles.
+
+Durante la automatización se identificó que algunas respuestas de la API no siguen un formato JSON estándar, por lo cual se adaptaron las validaciones para manejar tanto respuestas tipo string como JSON.
+
+También se evidenció que la aplicación presenta comportamientos asincrónicos en los alerts, los cuales fueron gestionados adecuadamente mediante eventos de Cypress.
+
+Finalmente, se integró la generación de reportes de ejecución utilizando Mochawesome, lo cual permite visualizar de manera clara los resultados de las pruebas.
+
+Como mejora futura, se recomienda estandarizar las respuestas de la API y mejorar la gestión de mensajes para facilitar la automatización y el mantenimiento de pruebas.
